@@ -1,0 +1,555 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="css/styles-Dy9XtDt1.css" data-precedence="default"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Nunito:wght@400;600;700;800;900&amp;display=swap" data-precedence="default"><link rel="stylesheet" href="css/site-D6uGbWNU.css" data-precedence="default"><title>Guia Visual da Bíblia | Bíblia Clara (portfólio)</title><meta name="robots" content="noindex"><meta name="author" content="Lovable"><meta property="og:title" content="Lovable App"><meta property="og:description" content="Lovable Generated Project"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@Lovable"><meta name="description" content="Os 66 livros da Bíblia organizados em mapas, linhas do tempo e resumos ilustrados. Entenda o contexto antes de ler."><link rel="icon" href="images/favicon.ico" type="image/x-icon"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<style>
+	#lovable-badge {
+		--badge-bg: #1b1b1b;
+		--badge-text: #c5c1b9;
+		--badge-text-hover: #dcdad5;
+		--badge-radius: 6px;
+		--badge-padding: 8px;
+		--badge-gap: 6px;
+		--badge-shadow: 
+			0 0 0 1px rgba(0, 0, 0, 0.88),
+			0 1px 0 0 rgba(0, 0, 0, 0.04),
+			0 2px 2px -1px rgba(0, 0, 0, 0.08),
+			0 4px 4px -2px rgba(0, 0, 0, 0.08),
+			0 8px 8px -4px rgba(0, 0, 0, 0.08),
+			0 16px 16px -8px rgba(0, 0, 0, 0.08);
+		--badge-transition-duration: 0.2s;
+		--badge-transition-easing: cubic-bezier(0.16, 1, 0.32, 1);
+		--focus-color: #575ECF;
+		--focus-offset: 2px;
+		--focus-width: 2px;
+		
+		position: fixed;
+		bottom: 12px;
+		right: 12px;
+		height: 24px;
+		display: flex;
+		align-items: center;
+		z-index: 1000000;
+		background-color: var(--badge-bg) !important;
+		color: var(--badge-text) !important;
+		border-radius: var(--badge-radius);
+		box-shadow: var(--badge-shadow) !important;
+		font-size: 12px;
+		font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+		font-weight: 400 !important;
+		text-transform: none !important;
+		font-feature-settings: normal !important;
+		transform: translateZ(0);
+		will-change: transform, opacity;
+		transition: opacity var(--badge-transition-duration) var(--badge-transition-easing);
+	}
+
+	#lovable-badge.closing {
+		opacity: 0;
+		pointer-events: none;
+	}
+
+	#lovable-badge-cta {
+		display: flex;
+		align-items: baseline;
+		gap: var(--badge-gap);
+		box-sizing: border-box;
+		padding: 4px var(--badge-padding) 0;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		white-space: nowrap;
+		border-radius: var(--badge-radius) 0 0 var(--badge-radius);
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-cta:hover {
+		background: rgba(255, 255, 255, 0.04);
+		color: var(--badge-text-hover);
+	}
+
+	#lovable-badge-cta:active {
+		transform: scale(0.98);
+	}
+
+	#lovable-badge-cta:focus {
+		outline: none;
+	}
+
+	#lovable-badge-cta:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: var(--focus-offset);
+		z-index: 1;
+	}
+
+	#lovable-badge-text {
+		line-height: 1;
+	}
+
+	/* The wordmark baseline sits at y=12 of the 16px logo; an empty 12px box
+	   makes that the flex baseline so the text aligns to it on any system font. */
+	#lovable-badge-logo {
+		position: relative;
+		display: block;
+		width: 52px;
+		height: 12px;
+	}
+
+	#lovable-badge-logo svg {
+		position: absolute;
+		top: 0;
+		left: 0;
+	}
+
+	#lovable-badge-divider {
+		width: 1px;
+		height: 24px;
+		background-color: rgba(255, 255, 255, 0.04);
+		flex-shrink: 0;
+	}
+
+	#lovable-badge-close {
+		width: 24px;
+		height: 24px;
+		min-width: 24px;
+		min-height: 24px;
+		cursor: pointer;
+		background: none;
+		border: none;
+		padding: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0 var(--badge-radius) var(--badge-radius) 0;
+		flex-shrink: 0;
+		transition: 
+			background-color var(--badge-transition-duration) ease,
+			transform 0.1s ease;
+	}
+
+	#lovable-badge-close:hover {
+		background: rgba(255, 255, 255, 0.04);
+	}
+
+	#lovable-badge-close:active {
+		transform: scale(0.92);
+	}
+
+	#lovable-badge-close:focus {
+		outline: none;
+	}
+
+	#lovable-badge-close:focus-visible {
+		outline: var(--focus-width) solid var(--focus-color);
+		outline-offset: calc(var(--focus-offset) * -1);
+		z-index: 1;
+	}
+
+	#lovable-badge-close svg path {
+		fill: var(--badge-text);
+		transition: fill var(--badge-transition-duration) ease;
+	}
+
+	#lovable-badge-close:hover svg path {
+		fill: var(--badge-text-hover);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		#lovable-badge,
+		#lovable-badge-cta,
+		#lovable-badge-close,
+		#lovable-badge-close svg path {
+			transition: none;
+		}
+		
+		#lovable-badge-cta:active,
+		#lovable-badge-close:active {
+			transform: none;
+		}
+	}
+
+	@media (prefers-contrast: high) {
+		#lovable-badge {
+			--badge-bg: #000;
+			--badge-text: #fff;
+			--badge-text-hover: #fff;
+			border: 2px solid currentColor;
+		}
+		
+		#lovable-badge-cta:focus-visible,
+		#lovable-badge-close:focus-visible {
+			outline-width: 3px;
+		}
+	}
+</style>
+<meta name="twitter:title" content="Lovable App"><meta name="twitter:description" content="Lovable Generated Project"><meta property="og:image" content="images/d3426b06aa543a266c1cc73a1b72fd1d_1796534110281.png"><meta name="twitter:image" content="images/d3426b06aa543a266c1cc73a1b72fd1d_1796534110281.png"><!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '3632035716959075');
+fbq('track', 'PageView');
+// Avisa o Meta quando alguém clica num botão de compra
+document.addEventListener('click', function(e){
+  var a = e.target.closest && e.target.closest('a.btn');
+  if (a && /quero/i.test(a.textContent) && !/n[ãa]o quero/i.test(a.textContent)) fbq('track', 'InitiateCheckout', {value: 29.90, currency: 'BRL'});
+}, true);
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=3632035716959075&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code --><style>
+/* Stories soltos pela página */
+.story-solta{display:flex;flex-direction:column;align-items:center;margin:34px auto 0;padding:0 22px}
+.story-solta .tag{font-weight:800;font-size:13px;color:var(--accent-ink,#7A4B07);background:var(--accent-soft,#FDF1D3);padding:7px 16px;border-radius:50px;margin-bottom:14px}
+.story-solta .cel{display:block;width:min(240px,62vw);background:#1D2524;border-radius:24px;padding:6px;box-shadow:0 16px 34px rgba(18,48,47,.22);transform:rotate(-2.5deg);transition:transform .25s}
+.story-solta.dir .cel{transform:rotate(2.5deg)}
+.story-solta .cel:hover{transform:rotate(0) scale(1.03)}
+.story-solta .cel img{width:100%;border-radius:19px;display:block}
+</style></head><body><!--$--><div>
+
+<!-- ============ FAIXA DO TOPO (no lugar do banner "Black") ============ -->
+<!-- TROCAR: nome/logo da sua marca -->
+<!-- Faixa de oferta: troque as palavras quando mudar a campanha -->
+<div class="promo">
+  <span class="st" style="left:6%;top:14px">✨</span><span class="st" style="right:7%;top:22px;animation-delay:1.2s">⭐</span>
+  <div class="t"><span class="a">Oferta</span><span class="b">de</span><span class="c">Natal</span></div>
+  <p class="s">Guia Visual + 12 bônus por <b>R$ 29,90</b></p>
+</div>
+<div class="topbar"><a class="logo" href="#"><span class="logo-mark">✦</span>Bíblia<b>Clara</b></a></div>
+
+<!-- ============ HERO ============ -->
+<section style="background:var(--bg-alt)">
+  <div class="wrap">
+    <div class="label-row"><span class="badge solid">📖 Guia Visual da Bíblia</span></div>
+    <h1>A Bíblia é o livro mais lido do mundo e também um dos mais difíceis de entender. O <span class="ul">Guia Visual</span> resolve isso de vez!</h1>
+    <p class="lead">Com o Guia Visual você entende o contexto das Escrituras antes mesmo de abrir a Bíblia. Um método simples e visual para aprender a Palavra de Deus sem se perder pelo caminho.</p>
+    <div class="selo">⭐ Indicado por pastores e líderes de Ministério</div>
+
+    <!-- TROCAR: imagens das páginas do SEU material (proporção 4:3) -->
+    <div class="carousel" data-carousel="">
+      <button class="arrow l" aria-label="Anterior">‹</button>
+      <div class="track">
+        <div class="device"><div class="ph" data-img="images/pagina-1.jpg">Página 1 (ex.: Gênesis)<br>images/pagina-1.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/pagina-2.jpg">Página 2<br>images/pagina-2.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/pagina-3.jpg">Página 3<br>images/pagina-3.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/pagina-4.jpg">Página 4<br>images/pagina-4.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/pagina-5.jpg">Página 5<br>images/pagina-5.jpg</div></div>
+      </div>
+      <button class="arrow r" aria-label="Próximo">›</button>
+      <div class="dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VEJA POR DENTRO ============
+     Páginas reais do seu material. Quando tiver depoimentos
+     reais de clientes, eles podem entrar aqui também. -->
+<section>
+  <div class="wrap">
+    <div class="label-row"><span class="badge gold">👀 Veja por dentro</span></div>
+    <h2>Dá uma olhada em como o <span class="hl">Guia Visual</span> explica a Bíblia:</h2>
+    <div class="carousel" data-carousel="">
+      <button class="arrow l" aria-label="Anterior">‹</button>
+      <div class="track">
+        <div class="device"><div class="ph" data-img="images/dentro-1.jpg">Amostra 1<br>images/dentro-1.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/dentro-2.jpg">Amostra 2<br>images/dentro-2.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/dentro-3.jpg">Amostra 3<br>images/dentro-3.jpg</div></div>
+        <div class="device"><div class="ph" data-img="images/dentro-4.jpg">Amostra 4<br>images/dentro-4.jpg</div></div>
+      </div>
+      <button class="arrow r" aria-label="Próximo">›</button>
+      <div class="dots"></div>
+    </div>
+
+    <div class="band">
+      <div class="stack proof">
+        <div><b>66</b><span>livros explicados</span></div>
+        <div><b>+130</b><span>páginas ilustradas</span></div>
+        <div><b>12</b><span>bônus de presente</span></div>
+      </div>
+    </div>
+    <p class="subtle">Mais que um material de estudo: uma nova rotina com Deus!</p>
+    <a class="btn" href="#oferta">✅ Quero o meu Guia Visual!</a>
+  </div>
+</section>
+
+<!-- ============ DEPOIMENTOS ============
+     Só prints REAIS de clientes, com autorização.
+     Salve em images/ como depoimento-1.jpg ... depoimento-6.jpg.
+     Enquanto o print não existir, aparece o quadro tracejado. -->
+<section class="alt" id="depoimentos">
+  <div class="wrap">
+    <div class="label-row"><span class="badge gold">💬 Quem já está usando</span></div>
+    <h2>Veja o que estão dizendo do <span class="hl">Guia Visual</span>:</h2>
+    <div class="deps">
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-1.jpg">Depoimento 1</div></a>
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-2.jpg">Depoimento 2</div></a>
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-3.jpg">Depoimento 3</div></a>
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-4.jpg">Depoimento 4</div></a>
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-5.jpg">Depoimento 5</div></a>
+      <a class="dep" data-dep=""><div class="ph" data-img="images/exemplo/depoimento-6.jpg">Depoimento 6</div></a>
+    </div>
+    
+  </div>
+</section>
+
+<!-- ============ POR QUE É DIFÍCIL ============ -->
+<section class="alt">
+  <div class="wrap">
+    <h2>Mas afinal, por que é tão difícil entender a Bíblia?</h2>
+    <div class="stack">
+      <div class="card left"><div class="emoji">⏳</div><h3>A distância no tempo</h3><p>São textos escritos há milhares de anos, cheios de povos, cidades, costumes e nomes que não fazem parte da nossa realidade. Sem esse pano de fundo, a história fica solta.</p></div>
+      <div class="card left"><div class="emoji">📝</div><h3>As palavras fora de uso</h3><p>Mesmo nas traduções mais modernas aparecem termos que ninguém usa mais. Você lê, relê e continua sem saber o que aquilo quer dizer.</p></div>
+      <div class="card left"><div class="emoji">📱</div><h3>A distração do dia a dia</h3><p>Notificação, rede social, mil tarefas. Quando a leitura parece difícil, fica fácil trocar o tempo com a Palavra por qualquer coisa que exija menos.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="verse">
+  <div class="wrap">
+    <blockquote>"Lâmpada para os meus pés é a tua palavra, e luz para o meu caminho."</blockquote>
+    <cite>Salmos 119:105</cite>
+  </div>
+</div>
+
+<!-- ============ PARA QUEM É ============ -->
+<section>
+  <div class="wrap">
+    <h2>O Guia Visual da Bíblia foi feito pra você que:</h2>
+    <div class="stack">
+      <div class="card top"><div class="emoji">🧭</div><p>Não sabe por onde começar, ou até começa, mas se perde: não entende o contexto, não liga um livro ao outro e esquece rápido o que leu.</p></div>
+      <div class="card top"><div class="emoji">🌱</div><p>Quer transformar a leitura da Bíblia em hábito e viver o devocional como um momento leve e transformador, não como mais uma obrigação.</p></div>
+      <div class="card top"><div class="emoji">🔥</div><p>Deseja ir mais fundo nas Escrituras e aproveitar melhor o tempo com Deus, aplicando a Palavra com segurança na vida.</p></div>
+      <div class="card top"><div class="emoji">👨‍👩‍👧</div><p>É mãe ou pai e quer plantar a fé no coração dos filhos enquanto vivem momentos de qualidade em família.</p></div>
+    </div>
+  </div>
+<div class="story-solta"><span class="tag">💬 De quem já está usando</span><a class="cel" href="images/exemplo/depoimento-7.jpg" target="_blank"><img src="images/exemplo/depoimento-7.jpg" alt="Story de quem usa o Guia Visual" loading="lazy"></a></div>
+</section>
+
+<!-- ============ O QUE VOCÊ RECEBE ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="label-row"><span class="badge gold">✨ Feito para todos os níveis</span></div>
+    <h2>O que você recebe:</h2>
+
+    <div class="module">
+      <div class="device"><div class="ph" data-img="images/modulo-1.jpg">Módulo 1<br>images/modulo-1.jpg</div></div>
+      <h3>Guia Livro a Livro</h3>
+      <p>Os <strong>66 livros da Bíblia</strong> explicados de forma clara e organizada: <strong>quem escreveu</strong>, <strong>o que significa</strong>, <strong>em que época</strong>, <strong>quem são os personagens</strong> e <strong>a mensagem central</strong> de cada um.</p>
+      <ul class="checks"><li>Resumo direto de cada livro</li><li>Ilustrações que mostram o contexto</li><li>Linguagem simples, sem complicação</li><li>Linha do tempo dos acontecimentos</li></ul>
+    </div>
+
+    <div class="module">
+      <div class="device"><div class="ph" data-img="images/modulo-2.jpg">Módulo 2<br>images/modulo-2.jpg</div></div>
+      <h3>Mapa Capítulo a Capítulo</h3>
+      <p>Cada livro <strong>dividido em blocos</strong> e fatos principais, para você <strong>encontrar</strong> qualquer passagem e <strong>entender</strong> o que cada capítulo está dizendo.</p>
+      <ul class="checks"><li>Ordem dos principais acontecimentos</li><li>Linha do tempo bíblica</li><li>Ligações entre os fatos</li><li>Temas centrais em destaque</li></ul>
+    </div>
+
+    <div class="module">
+      <div class="device"><div class="ph" data-img="images/modulo-3.jpg">Módulo 3<br>images/modulo-3.jpg</div></div>
+      <h3>Visão Geral das Escrituras</h3>
+      <p>A <strong>estrutura completa</strong> da Bíblia num só olhar, com a <strong>organização dos livros</strong> do Antigo e do Novo Testamento em formato visual.</p>
+      <ul class="checks"><li>Como a Bíblia se divide</li><li>Categorias do Antigo e do Novo Testamento</li><li>Quadro com todos os livros</li><li>Números e proporções de cada parte</li></ul>
+    </div>
+
+    <div class="module">
+      <div class="device"><div class="ph" data-img="images/modulo-4.jpg">Módulo 4<br>images/modulo-4.jpg</div></div>
+      <h3>+130 Páginas Ilustradas</h3>
+      <p>São <strong>mais de 130 páginas</strong> coloridas, cheias de imagens que dão vida às histórias e ensinam <strong>muito com pouco texto</strong>, trazendo clareza até nos livros mais difíceis.</p>
+      <ul class="checks"><li>Personagens explicados</li><li>De Gênesis a Apocalipse em detalhes</li><li>Curiosidades</li></ul>
+    </div>
+
+    <p class="tagline">Feito para transformar o seu tempo com Deus</p>
+  </div>
+<div class="story-solta dir"><span class="tag">💬 De quem já está usando</span><a class="cel" href="images/exemplo/depoimento-8.jpg" target="_blank"><img src="images/exemplo/depoimento-8.jpg" alt="Story de quem usa o Guia Visual" loading="lazy"></a></div>
+</section>
+
+<!-- ============ BÔNUS ============ -->
+<section>
+  <div class="wrap">
+    <h2>LEVE TAMBÉM o plano de leitura completo da Bíblia + <span class="hl">12 BÔNUS</span> exclusivos para o seu estudo:</h2>
+    <div class="ph free" data-img="images/bonus.png" style="margin-bottom:28px">Imagem com todos os bônus<br>images/bonus.png</div>
+    <div class="label-row"><span class="badge solid">🎁 Seus bônus de hoje!</span></div>
+    <div class="bonus">
+      <div class="card top"><div class="emoji">📅</div><div><h4>Plano de Leitura em 1 Ano</h4><p>A Bíblia inteira em ordem cronológica, com roteiro semana a semana</p></div></div>
+      <div class="card top"><div class="emoji">🧩</div><div><h4>Quadro Geral dos Livros</h4><p>Os 66 livros organizados de forma visual numa única página</p></div></div>
+      <div class="card top"><div class="emoji">✅</div><div><h4>Controle de Leitura Diária</h4><p>Marque cada dia e acompanhe a sua constância</p></div></div>
+      <div class="card top"><div class="emoji">📖</div><div><h4>Guia: Como Estudar a Bíblia</h4><p>Dicas de ambiente, anotações e aprofundamento</p></div></div>
+      <div class="card top"><div class="emoji">🗂️</div><div><h4>As Divisões da Bíblia</h4><p>Antigo e Novo Testamento resumidos por categoria</p></div></div>
+      <div class="card top"><div class="emoji">📋</div><div><h4>Kit do Devocional</h4><p>Checklist, passo a passo e desafio de 7 dias</p></div></div>
+      <div class="card top"><div class="emoji">🌳</div><div><h4>Árvore das 12 Tribos</h4><p>De Abraão às tribos de Israel, toda a linhagem ilustrada</p></div></div>
+      <div class="card top"><div class="emoji">🙏</div><div><h4>12 Orações para o Ano</h4><p>Uma oração de consagração para cada mês</p></div></div>
+      <div class="card top"><div class="emoji">✝️</div><div><h4>Os 4 Evangelhos Comparados</h4><p>O que cada evangelista destaca, lado a lado</p></div></div>
+      <div class="card top"><div class="emoji">⛰️</div><div><h4>Sermão do Monte na Prática</h4><p>As bem-aventuranças explicadas com lições para o dia a dia</p></div></div>
+      <div class="card top"><div class="emoji">🔖</div><div><h4>Marcadores para Imprimir</h4><p>Marca-páginas exclusivos Bíblia Clara</p></div></div>
+      <div class="card top"><div class="emoji">🗓️</div><div><h4>Calendário 2027</h4><p>Um versículo por mês e as datas importantes do ano</p></div></div>
+    </div>
+    <!-- TROCAR: valor que você atribui aos bônus -->
+    <div class="total">Valor total dos bônus:<strong>R$ 189,00</strong>Você leva TUDO junto com o Guia Visual, de PRESENTE 🎁!</div>
+  </div>
+<div class="story-solta"><span class="tag">💬 De quem já está usando</span><a class="cel" href="images/exemplo/depoimento-9.jpg" target="_blank"><img src="images/exemplo/depoimento-9.jpg" alt="Story de quem usa o Guia Visual" loading="lazy"></a></div>
+</section>
+
+<!-- ============ OFERTA ============ -->
+<section class="alt" id="oferta">
+  <div class="wrap">
+    <h2>Chegou a hora de transformar o seu estudo bíblico. <span class="ul">Agora é a sua vez!</span></h2>
+    <div class="ph free" data-img="images/pacote.png" style="max-width:520px;margin:0 auto">Imagem do pacote completo<br>images/pacote.png</div>
+    <span class="strip">Oferta de lançamento · Bíblia Clara</span>
+    <div class="offer">
+      <h3>Guia Visual da Bíblia + BÔNUS</h3>
+      <p class="once">pagamento único</p>
+      <p class="from">De R$ 97,00</p>
+      <div class="price">R$ 29,90</div>
+      <!-- O link do checkout é configurado no CONFIG, no fim do arquivo -->
+      <a class="btn pulse" href="#CHECKOUT">✅ Quero entender a Bíblia de um jeito simples!</a>
+      <a class="btn no" href="#desistir">Não quero entender a Bíblia</a>
+      <p class="inc">São <strong>+130 páginas de Gênesis a Apocalipse</strong> + <strong>12 bônus</strong></p>
+      <div class="chips"><span>📥 Acesso imediato</span><span>🔒 Compra segura</span><span>🛡️ Garantia de 7 dias</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ "NÃO QUERO" / ANTES x DEPOIS ============ -->
+<section id="desistir">
+  <div class="wrap">
+    <div class="decline">
+      <div class="label-row"><span class="badge pink">Tudo bem. Mas lê isso antes de sair 💛</span></div>
+      <h2>Mais um ano lendo a Bíblia pela metade custa bem mais que dinheiro.</h2>
+      <p class="center">Custa <strong class="hl">o tempo com Deus que você tanto queria ter</strong>. E esse tempo não volta.</p>
+      <div class="compare">
+        <div class="card cmp-no"><h3>Daqui a 1 ano, sem o Guia</h3><ul>
+          <li>Mais um plano de leitura abandonado no meio do caminho</li>
+          <li>Os mesmos versículos soltos, sem nunca entender o todo</li>
+          <li>A sensação de que todo mundo entende a Palavra, menos você</li>
+          <li>Seu filho pergunta algo simples sobre a Bíblia e você não sabe responder</li>
+        </ul></div>
+        <div class="card cmp-yes"><h3>Daqui a 1 ano, com o Guia</h3><ul>
+          <li>A Bíblia lida de capa a capa, num ritmo leve e possível</li>
+          <li>Cada livro na ponta da língua: autor, personagens e como as histórias se ligam</li>
+          <li>Constância no tempo com Deus e intimidade com a Palavra</li>
+          <li>Segurança para ensinar a Bíblia dentro de casa</li>
+        </ul></div>
+      </div>
+      <a class="btn" href="#CHECKOUT">✅ Mudei de ideia, quero o Guia Visual!</a>
+      <p class="fine">Pagamento único · Acesso imediato · Garantia de 7 dias</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GARANTIA ============ -->
+<section class="alt">
+  <div class="wrap">
+    <div class="guarantee">
+      <div class="shield">🛡️</div>
+      <h2>Garantia de <span class="hl">7 dias</span>: risco zero para você!</h2>
+      <p>Acreditamos tanto no Guia Visual que oferecemos <strong>garantia incondicional de 7 dias</strong>. Se por qualquer motivo você não ficar satisfeito dentro desse prazo, devolvemos <strong>100% do seu dinheiro</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section>
+  <div class="wrap">
+    <h2>Ficou com alguma <span class="hl">dúvida?</span></h2>
+    <details><summary>O material é digital ou impresso?</summary><p>O Guia Visual é <strong>100% digital, em PDF</strong>. Você pode ler no celular, tablet ou computador, ou imprimir e encadernar do jeito que preferir.</p></details>
+    <details><summary>Como e quando recebo o acesso?</summary><p>O acesso ao Guia e a todos os bônus é <strong>enviado para o seu e-mail</strong> logo após a confirmação do pagamento. Sem espera.</p></details>
+    <details><summary>O acesso tem prazo de validade?</summary><p>Não! O acesso é <strong>vitalício</strong>. Baixe, imprima e consulte quantas vezes quiser.</p></details>
+    <!-- TROCAR: nome da sua plataforma de pagamento -->
+    <details><summary>O pagamento é seguro?</summary><p>Sim! O pagamento é processado por uma plataforma especializada em produtos digitais, com criptografia. Seus dados ficam protegidos.</p></details>
+    <details><summary>Serve para quem está começando do zero?</summary><p>Com certeza! O Guia foi pensado para <strong>todas as idades e níveis</strong>. Quem está começando entende, e quem já lê há anos ganha profundidade.</p></details>
+    <details><summary>E se eu não gostar?</summary><p>Você tem <strong>7 dias de garantia</strong>. É só pedir e devolvemos 100% do valor.</p></details>
+    <a class="btn brand" href="#CHECKOUT">Quero entender a Bíblia!</a>
+    <span class="strip" style="margin-bottom:0">Oferta de lançamento · Bíblia Clara</span>
+  </div>
+</section>
+
+<!-- ============ RODAPÉ ============ -->
+<footer>
+  <!-- TROCAR: seus contatos -->
+  <p>Ainda ficou alguma dúvida? Fale com a nossa equipe:<br><a data-email="" href="#">SEU-EMAIL@exemplo.com</a></p>
+  <div class="social"><a href="#WHATSAPP" aria-label="WhatsApp">💬</a><a href="#INSTAGRAM" aria-label="Instagram">📷</a></div>
+  <p class="copy">Bíblia Clara © 2026. Todos os direitos reservados.<br><small style="opacity:.6">Projeto de portfólio · depoimentos ilustrativos.</small></p>
+</footer>
+
+</div><!--/$--><script>
+/* ============================================================
+   CONFIGURAÇÃO: preencha aqui e a página inteira se atualiza
+   ============================================================ */
+const CONFIG = {
+  checkout:  'https://SEU-CHECKOUT-AQUI',      // link do checkout
+  email:     'SEU-EMAIL@exemplo.com',
+  whatsapp:  'https://wa.me/55DDDNUMERO',      // ex.: https://wa.me/5511999999999
+  instagram: 'https://instagram.com/SEU-PERFIL'
+};
+document.querySelectorAll('a[href="#CHECKOUT"]').forEach(a => a.href = CONFIG.checkout);
+document.querySelectorAll('a[href="#WHATSAPP"]').forEach(a => { a.href = CONFIG.whatsapp; a.target = '_blank'; });
+document.querySelectorAll('a[href="#INSTAGRAM"]').forEach(a => { a.href = CONFIG.instagram; a.target = '_blank'; });
+document.querySelectorAll('[data-email]').forEach(a => { a.href = 'mailto:' + CONFIG.email; a.textContent = CONFIG.email; });
+
+// Encaixa a imagem automaticamente se o arquivo existir na pasta images/
+document.querySelectorAll('[data-img]').forEach(el => {
+  const im = new Image();
+  im.onload = () => {
+    el.style.setProperty('--img', `url("${new URL(el.dataset.img, location.href).href}")`);
+    el.style.setProperty('--ratio', (im.naturalHeight / im.naturalWidth * 100) + '%');
+    el.classList.add('has-img');
+    const dep = el.closest('[data-dep]');
+    if (dep) { dep.href = el.dataset.img; dep.target = '_blank'; }
+  };
+  im.src = el.dataset.img;
+});
+
+// Carrosséis com setas e bolinhas
+document.querySelectorAll('[data-carousel]').forEach(c => {
+  const t = c.querySelector('.track'), items = [...t.children], dots = c.querySelector('.dots');
+  const step = () => items[0].offsetWidth + 14;
+  c.querySelector('.l').onclick = () => t.scrollBy({left: -step()});
+  c.querySelector('.r').onclick = () => {
+    if (t.scrollLeft + t.clientWidth >= t.scrollWidth - 4) t.scrollTo({left: 0}); else t.scrollBy({left: step()});
+  };
+  if (!dots) return;
+  dots.innerHTML = '<span></span>'.repeat(items.length);
+  const upd = () => {
+    const i = Math.min(Math.round(t.scrollLeft / step()), items.length - 1);
+    [...dots.children].forEach((s, k) => s.classList.toggle('on', k === i));
+  };
+  t.addEventListener('scroll', upd, {passive: true}); upd();
+});
+</script>
+
+<script>
+	(() => {
+		if (window.self !== window.top || navigator.userAgent.includes('puppeteer')) {
+			const badge = document.querySelector('#lovable-badge');
+			if (badge) {
+				badge.style.display = 'none';
+			}
+			return;
+		}
+
+		const closeButton = document.querySelector('#lovable-badge-close');
+		if (closeButton) {
+			closeButton.addEventListener('click', function(event) {
+				event.preventDefault();
+				event.stopPropagation();
+				const badge = document.querySelector('#lovable-badge');
+				if (badge) {
+					badge.classList.add('closing');
+					setTimeout(function() {
+						if (badge) {
+							badge.style.display = 'none';
+						}
+					}, 240);
+				}
+			});
+		}
+	})();
+</script>
+</body></html>
